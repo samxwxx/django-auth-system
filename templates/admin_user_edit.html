@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+
+{% block title %}Edit User - Admin{% endblock %}
+{% block page_title %}Edit User{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card-custom">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                         style="width: 60px; height: 60px;">
+                        <i class="fas fa-user-edit fa-2x text-white"></i>
+                    </div>
+                    <div>
+                        <h4 class="fw-bold mb-0">Edit User: {{ user.username }}</h4>
+                        <p class="text-muted mb-0">Update user information and permissions</p>
+                    </div>
+                </div>
+                
+               
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+                
+                <form method="post">
+                    {% csrf_token %} 
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <input type="text" name="username" value="{{ user.username }}" 
+                                   class="form-control" required>
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Email Address</label>
+                            <input type="email" name="email" value="{{ user.email }}" 
+                                   class="form-control" required>
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            <input type="text" name="first_name" value="{{ user.first_name }}" 
+                                   class="form-control">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <input type="text" name="last_name" value="{{ user.last_name }}" 
+                                   class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Account Status</label>
+                        <select name="is_active" class="form-select">
+                            <option value="true" {% if user.is_active %}selected{% endif %}>Active</option>
+                            <option value="false" {% if not user.is_active %}selected{% endif %}>Inactive</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">User Role</label>
+                        <select name="is_superuser" class="form-select">
+                            <option value="false" {% if not user.is_superuser %}selected{% endif %}>Regular User</option>
+                            <option value="true" {% if user.is_superuser %}selected{% endif %}>Administrator</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" name="is_staff" 
+                                   id="is_staff" {% if user.is_staff %}checked{% endif %}>
+                            <label class="form-check-label" for="is_staff">
+                                Grant staff permissions (access to Django admin)
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between mt-4">
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-custom">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+                
+                
+                <div class="row mt-5 pt-4 border-top">
+                    <div class="col-md-4 text-center">
+                        <h5 class="fw-bold">Joined</h5>
+                        <p class="text-muted">{{ user.date_joined|date:"F d, Y" }}</p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="fw-bold">Last Login</h5>
+                        <p class="text-muted">
+                            {% if user.last_login %}
+                                {{ user.last_login|date:"F d, Y H:i" }}
+                            {% else %}
+                                Never
+                            {% endif %}
+                        </p>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <h5 class="fw-bold">User ID</h5>
+                        <p class="text-muted">#{{ user.id }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

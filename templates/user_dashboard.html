@@ -1,0 +1,170 @@
+{% extends 'base.html' %}
+
+{% block title %}User Dashboard - Auth System{% endblock %}
+{% block page_title %}User Dashboard{% endblock %}
+
+{% block content %}
+<div class="row">
+    
+    <div class="col-12 mb-4">
+        <div class="card-custom p-4">
+            <div class="row align-items-center">
+                <div class="col-md-8">
+                    <h2 class="fw-bold mb-2">Welcome back, {{ user.get_full_name|default:user.username }}!</h2>
+                    <p class="text-muted mb-1">
+                        <i class="fas fa-envelope me-1"></i> {{ user.email }}
+                    </p>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-calendar me-1"></i> Member since {{ user.date_joined|date:"F d, Y" }}
+                    </p>
+                    <p class="text-muted mb-0">
+                        <i class="fas fa-sign-in-alt me-1"></i> Last login: {{ user.last_login|date:"F d, Y H:i"|default:"First login" }}
+                    </p>
+                </div>
+                <div class="col-md-4 text-end">
+                    <div class="bg-primary rounded-circle d-inline-flex align-items-center justify-content-center" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-user fa-3x text-white"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="col-md-3 mb-4">
+        <div class="stat-card primary">
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <i class="fas fa-user-check fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0">{{ user.date_joined|timesince }}</h2>
+                    <p class="mb-0">Member for</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="stat-card success">
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <i class="fas fa-shield-alt fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0">Secure</h2>
+                    <p class="mb-0">Account Status</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="stat-card warning">
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <i class="fas fa-user-tag fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0">
+                        {% if user.is_superuser %}
+                            Admin
+                        {% else %}
+                            User
+                        {% endif %}
+                    </h2>
+                    <p class="mb-0">Account Type</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-3 mb-4">
+        <div class="stat-card danger">
+            <div class="d-flex align-items-center">
+                <div class="me-3">
+                    <i class="fas fa-bell fa-2x"></i>
+                </div>
+                <div>
+                    <h2 class="mb-0">Active</h2>
+                    <p class="mb-0">Notifications</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    
+    <div class="col-12">
+        <div class="card-custom">
+            <div class="card-body">
+                <h5 class="card-title fw-bold mb-4">
+                    <i class="fas fa-id-card me-2"></i>Your Information
+                </h5>
+                
+                <div class="row">
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <th width="40%">Username:</th>
+                                    <td>{{ user.username }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Email:</th>
+                                    <td>{{ user.email }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Full Name:</th>
+                                    <td>{{ user.get_full_name|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Account Type:</th>
+                                    <td>
+                                        {% if user.is_superuser %}
+                                            <span class="badge bg-danger">Administrator</span>
+                                        {% else %}
+                                            <span class="badge bg-success">Regular User</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-md-6">
+                        <table class="table table-borderless">
+                            <tbody>
+                                <tr>
+                                    <th width="40%">Phone:</th>
+                                    <td>{{ profile.phone|default:"Not provided" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Address:</th>
+                                    <td>{{ profile.address|default:"Not provided"|linebreaksbr }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Last Login:</th>
+                                    <td>{{ user.last_login|date:"F d, Y H:i"|default:"Never" }}</td>
+                                </tr>
+                                <tr>
+                                    <th>Account Created:</th>
+                                    <td>{{ user.date_joined|date:"F d, Y" }}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{% url 'user_profile' %}" class="btn btn-custom me-2">
+                        <i class="fas fa-edit me-2"></i>Edit Profile
+                    </a>
+                    <a href="{% url 'home' %}" class="btn btn-outline-primary">
+                        <i class="fas fa-home me-2"></i>Back to Home
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends 'base.html' %}
+
+{% block title %}Profile - Auth System{% endblock %}
+{% block page_title %}Profile Settings{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-4 mb-4">
+        <div class="card-custom text-center">
+            <div class="card-body">
+                <div class="mb-4">
+                    {% if profile.profile_picture %}
+                    <img src="{{ profile.profile_picture.url }}" class="rounded-circle mb-3" 
+                         style="width: 150px; height: 150px; object-fit: cover; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                    {% else %}
+                    <div class="rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center bg-light" 
+                         style="width: 150px; height: 150px; border: 5px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                        <i class="fas fa-user fa-5x text-muted"></i>
+                    </div>
+                    {% endif %}
+                    <h4 class="fw-bold">{{ user.get_full_name|default:user.username }}</h4>
+                    <p class="text-muted">{{ user.email }}</p>
+                    <span class="badge {% if user.is_superuser %}bg-danger{% else %}bg-success{% endif %}">
+                        {% if user.is_superuser %}Administrator{% else %}User{% endif %}
+                    </span>
+                </div>
+                
+                <div class="mt-4">
+                    <p class="text-muted small">
+                        <i class="fas fa-info-circle me-1"></i>
+                        phone format: +213XXXXXXXXX or 0XXXXXXXXX
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="col-md-8">
+        <div class="card-custom">
+            <div class="card-body">
+                <h5 class="card-title fw-bold mb-4">
+                    <i class="fas fa-user-edit me-2"></i>Edit Profile
+                </h5>
+                
+                
+                {% for message in messages %}
+                <div class="alert alert-{{ message.tags }} alert-dismissible fade show" role="alert">
+                    <i class="fas fa-info-circle me-2"></i>{{ message }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+                {% endfor %}
+                
+                <form method="post" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Username</label>
+                            <input type="text" name="username" value="{{ user_form.username.value|default:user.username }}" 
+                                   class="form-control" required>
+                            {% if user_form.username.errors %}
+                                <div class="text-danger small">{{ user_form.username.errors }}</div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Email Address</label>
+                            <input type="email" name="email" value="{{ user_form.email.value|default:user.email }}" 
+                                   class="form-control" required>
+                            {% if user_form.email.errors %}
+                                <div class="text-danger small">{{ user_form.email.errors }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">First Name</label>
+                            <input type="text" name="first_name" value="{{ user_form.first_name.value|default:user.first_name }}" 
+                                   class="form-control">
+                        </div>
+                        
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Last Name</label>
+                            <input type="text" name="last_name" value="{{ user_form.last_name.value|default:user.last_name }}" 
+                                   class="form-control">
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Phone Number</label>
+                        <input type="text" name="phone" value="{{ profile_form.phone.value|default:profile.phone }}" 
+                               class="form-control" placeholder="+213XXXXXXXXX or 0XXXXXXXXX">
+                        {% if profile_form.phone.errors %}
+                            <div class="text-danger small">{{ profile_form.phone.errors }}</div>
+                        {% endif %}
+                        <div class="form-text">
+                            format: +213XXXXXXXXX or 0XXXXXXXXX (where X is a digit)
+                        </div>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Address</label>
+                        <textarea name="address" class="form-control" rows="3" 
+                                  placeholder="Enter your address">{{ profile_form.address.value|default:profile.address }}</textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Profile Picture</label>
+                        <input type="file" name="profile_picture" class="form-control" accept="image/*">
+                        <div class="form-text">
+                            Upload a profile picture (JPG, PNG, GIF - Max 2MB)
+                            {% if profile.profile_picture %}
+                                <br>Current: {{ profile.profile_picture.name }}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                    <div class="d-flex justify-content-between">
+                        <a href="{% url 'user_dashboard' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-arrow-left me-2"></i>Back to Dashboard
+                        </a>
+                        <button type="submit" class="btn btn-custom">
+                            <i class="fas fa-save me-2"></i>Save Changes
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

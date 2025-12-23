@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Delete User - Admin{% endblock %}
+{% block page_title %}Delete User{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card-custom border-danger">
+            <div class="card-body text-center">
+                <div class="mb-4">
+                    <div class="bg-danger rounded-circle d-inline-flex align-items-center justify-content-center mb-3" 
+                         style="width: 80px; height: 80px;">
+                        <i class="fas fa-exclamation-triangle fa-3x text-white"></i>
+                    </div>
+                    <h4 class="fw-bold text-danger">Confirm Deletion</h4>
+                    <p class="text-muted">You are about to delete a user account</p>
+                </div>
+                
+                <div class="alert alert-danger text-start mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                        <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" 
+                             style="width: 50px; height: 50px;">
+                            <i class="fas fa-user text-white"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">{{ user.username }}</h5>
+                            <p class="text-muted mb-0">{{ user.email }}</p>
+                            <p class="mb-0">
+                                <span class="badge {% if user.is_superuser %}bg-danger{% else %}bg-secondary{% endif %}">
+                                    {% if user.is_superuser %}Admin{% else %}User{% endif %}
+                                </span>
+                                <span class="badge {% if user.is_active %}bg-success{% else %}bg-danger{% endif %} ms-1">
+                                    {% if user.is_active %}Active{% else %}Inactive{% endif %}
+                                </span>
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-3">
+                        <h6 class="fw-bold">User Information:</h6>
+                        <ul class="text-muted mb-0">
+                            <li>Full Name: {{ user.get_full_name|default:"Not provided" }}</li>
+                            <li>Joined: {{ user.date_joined|date:"F d, Y" }}</li>
+                            <li>Last Login: {{ user.last_login|date:"F d, Y H:i"|default:"Never" }}</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="alert alert-warning mb-4">
+                    <h6 class="fw-bold mb-2">
+                        <i class="fas fa-exclamation-circle me-2"></i>Warning
+                    </h6>
+                    <p class="mb-0">
+                        This action <strong>cannot be undone</strong>. All data associated with this user 
+                        will be permanently deleted, including their profile information.
+                    </p>
+                </div>
+                
+                <form method="post">
+                    {% csrf_token %} 
+                    <div class="d-grid gap-3">
+                        <button type="submit" class="btn btn-danger btn-lg">
+                            <i class="fas fa-trash-alt me-2"></i>Yes, Delete User Permanently
+                        </button>
+                        <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-primary">
+                            <i class="fas fa-times me-2"></i>Cancel and Go Back
+                        </a>
+                    </div>
+                </form>
+                
+                <div class="mt-4 pt-3 border-top">
+                    <p class="text-muted small">
+                        <i class="fas fa-info-circle me-1"></i>
+                        Consider deactivating the account instead of deleting it if you might need the data later.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Auth System{% endblock %}
+
+{% block content %}
+{% if not user.is_authenticated %}
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Welcome Back</h2>
+    <p class="text-muted">Please sign in to your account</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="mb-3">
+        <label for="username" class="form-label fw-bold">
+            <i class="fas fa-user me-2"></i>Username
+        </label>
+        <input type="text" name="username" class="form-control" 
+               placeholder="Enter your username" required id="username">
+    </div>
+    
+    <div class="mb-4">
+        <label for="password" class="form-label fw-bold">
+            <i class="fas fa-lock me-2"></i>Password
+        </label>
+        <input type="password" name="password" class="form-control" 
+               placeholder="Enter your password" required id="password">
+    </div>
+    
+    
+    {% for message in messages %}
+        {% if 'Invalid password' in message.message or 'User not found' in message.message %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endif %}
+    {% endfor %}
+    
+    <div class="d-grid mb-4">
+        <button type="submit" class="btn btn-custom btn-lg">
+            <i class="fas fa-sign-in-alt me-2"></i>Sign In
+        </button>
+    </div>
+    
+    <div class="text-center">
+        <p class="text-muted mb-0">Don't have an account?</p>
+        <a href="{% url 'register' %}" class="text-decoration-none fw-bold text-primary">
+            <i class="fas fa-user-plus me-1"></i>Create an account
+        </a>
+    </div>
+</form>
+{% else %}
+
+<script>
+    window.location.href = "{% url 'user_dashboard' %}";
+</script>
+{% endif %}
+{% endblock %}

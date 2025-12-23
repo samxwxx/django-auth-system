@@ -1,0 +1,32 @@
+Django Authentication System
+📋 Project Overview
+A complete authentication system with user and admin interfaces built with Django.
+ Features modern UI, secure authentication, and full CRUD operations
+
+ Install & Run:
+ pip install django pillow
+ python manage.py migrate
+ python manage.py runserver
+
+
+Access URLs:
+-Home: http://127.0.0.1:8000/
+
+-Login: http://127.0.0.1:8000/login/
+
+-Register: http://127.0.0.1:8000/register/
+
+-User Dashboard: http://127.0.0.1:8000/dashboard/
+
+-Admin Dashboard: http://127.0.0.1:8000/management/dashboard/
+
+
+Features:
+
+✅ User registration & login
+✅ Profile management with a phone validation
+✅ Admin user management (view/edit/delete)
+✅ Modern Bootstrap interface
+✅ Secure authentication
+
+

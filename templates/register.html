@@ -1,0 +1,97 @@
+{% extends 'base.html' %}
+
+{% block title %}Register - Auth System{% endblock %}
+
+{% block content %}
+{% if not user.is_authenticated %}
+<div class="text-center mb-4">
+    <h2 class="fw-bold">Create Account</h2>
+    <p class="text-muted">Join our secure authentication system</p>
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label for="id_first_name" class="form-label fw-bold">
+                <i class="fas fa-user me-2"></i>First Name
+            </label>
+            <input type="text" name="first_name" class="form-control" 
+                   placeholder="Enter your first name" required id="id_first_name">
+        </div>
+        
+        <div class="col-md-6 mb-3">
+            <label for="id_last_name" class="form-label fw-bold">
+                <i class="fas fa-user me-2"></i>Last Name
+            </label>
+            <input type="text" name="last_name" class="form-control" 
+                   placeholder="Enter your last name" required id="id_last_name">
+        </div>
+    </div>
+    
+    <div class="mb-3">
+        <label for="id_username" class="form-label fw-bold">
+            <i class="fas fa-at me-2"></i>Username
+        </label>
+        <input type="text" name="username" class="form-control" 
+               placeholder="Choose a username" required id="id_username">
+    </div>
+    
+    <div class="mb-3">
+        <label for="id_email" class="form-label fw-bold">
+            <i class="fas fa-envelope me-2"></i>Email Address
+        </label>
+        <input type="email" name="email" class="form-control" 
+               placeholder="Enter your email" required id="id_email">
+    </div>
+    
+    <div class="mb-3">
+        <label for="id_password1" class="form-label fw-bold">
+            <i class="fas fa-lock me-2"></i>Password
+        </label>
+        <input type="password" name="password1" class="form-control" 
+               placeholder="Create a password" required id="id_password1">
+        <div class="form-text">Password must be at least 8 characters long.</div>
+    </div>
+    
+    <div class="mb-4">
+        <label for="id_password2" class="form-label fw-bold">
+            <i class="fas fa-lock me-2"></i>Confirm Password
+        </label>
+        <input type="password" name="password2" class="form-control" 
+               placeholder="Confirm your password" required id="id_password2">
+    </div>
+    
+    {% if form.errors %}
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <i class="fas fa-exclamation-circle me-2"></i>
+            {% for field in form %}
+                {% for error in field.errors %}
+                    <div>{{ error }}</div>
+                {% endfor %}
+            {% endfor %}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+    {% endif %}
+    
+    <div class="d-grid mb-4">
+        <button type="submit" class="btn btn-custom btn-lg">
+            <i class="fas fa-user-plus me-2"></i>Create Account
+        </button>
+    </div>
+    
+    <div class="text-center">
+        <p class="text-muted mb-0">Already have an account?</p>
+        <a href="{% url 'login' %}" class="text-decoration-none fw-bold text-primary">
+            <i class="fas fa-sign-in-alt me-1"></i>Sign in here
+        </a>
+    </div>
+</form>
+{% else %}
+
+<script>
+    window.location.href = "{% url 'user_dashboard' %}";
+</script>
+{% endif %}
+{% endblock %}
