@@ -1,4 +1,4 @@
-# 🚀 Django Authentication System
+# 🚀 Django Authentication System ( uni small project)
 
 A complete authentication system with **user** and **admin** interfaces.
 
